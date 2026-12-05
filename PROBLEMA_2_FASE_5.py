@@ -1,14 +1,24 @@
-
 # Nombre del estudiante : Héctor Leonel Bautista Cáceres
 # Grupo: 213022_397
 # Programa 213022A_2204
 #Código Fuente: autoría propia
 
-
-# Matriz con la información de los productos
-# Formato:
+# Problema 2
+# Un restaurante gestiona su menú mediante una matriz con el formato:
 # [Nombre del producto, Categoría, Precio base]
+#
+# Objetivo:
+# Aplicar un descuento del 15 % a los productos que:
+# 1. Pertenezcan a una categoría objetivo previamente definida.
+# 2. Tengan un precio base mayor a un umbral establecido.
+#
+# Salida:
+# Mostrar el nombre del producto, su precio base
+# y el precio final luego de aplicar la promoción.
 
+
+# Matriz con los productos del menú
+# [Nombre del producto, Categoría, Precio base]
 menu_productos = [
     ["Hamburguesa Especial", "Comida Rápida", 18000],
     ["Pizza Familiar", "Comida Rápida", 32000],
@@ -18,28 +28,30 @@ menu_productos = [
     ["Torta de Chocolate", "Postres", 15000]
 ]
 
-# Categoría objetivo a la que se aplicará la promoción
+# Categoría que recibirá la promoción
 categoria_objetivo = "Comida Rápida"
 
-# Umbral de precio requerido para obtener el descuento
+# Umbral mínimo para aplicar descuento
 umbral_precio = 20000
 
-# Porcentaje de descuento
+# Descuento del 15 %
 descuento = 0.15
 
 
 def calcular_precio_final(categoria, precio_base):
     """
-    Calcula el precio final de un producto.
-
-    Aplica el descuento cuando el producto
-    pertenece a la categoría objetivo y su
-    precio supera el umbral establecido.
+    Calcula el precio final de cada producto.
     """
 
+    # Verifica si el producto cumple las condiciones
     if categoria == categoria_objetivo and precio_base > umbral_precio:
+
+        # Aplica el descuento
         precio_final = precio_base - (precio_base * descuento)
+
     else:
+
+        # Conserva el precio original
         precio_final = precio_base
 
     return precio_final
@@ -49,24 +61,23 @@ print("=" * 70)
 print("INFORME DE PROMOCIONES DEL MENÚ")
 print("=" * 70)
 
-# Recorre cada producto almacenado en la matriz
+# Recorre todos los productos de la matriz
 for producto in menu_productos:
 
-    # Extrae la información de cada fila
+    # Obtiene los datos de cada producto
     nombre = producto[0]
     categoria = producto[1]
     precio_base = producto[2]
 
-    # Calcula el precio final utilizando la función
+    # Calcula el precio final
     precio_final = calcular_precio_final(
         categoria,
         precio_base
     )
 
-    # Muestra la información solicitada
+    # Muestra el resultado
     print(f"Producto: {nombre}")
     print(f"Categoría: {categoria}")
     print(f"Precio base: ${precio_base:,.0f}")
     print(f"Precio final: ${precio_final:,.0f}")
     print("-" * 70)
-    
